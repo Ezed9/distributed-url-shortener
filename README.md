@@ -14,9 +14,8 @@
 
 ## Overview
 
-This project is a backend engineering deep-dive into building a scalable URL shortening service — the kind of system asked about in every senior backend interview.
+A scalable URL shortening service built with backend engineering depth — not a minimal prototype. Every component is designed with production concerns in mind:
 
-It is **not a minimal prototype**. Every component is designed with production concerns in mind:
 - The redirect hot path hits Redis first (cache-aside), skipping PostgreSQL entirely on cache hits
 - Analytics are written asynchronously (FastAPI BackgroundTasks) so they never block redirects
 - Rate limiting uses Redis Sorted Sets for atomic sliding-window enforcement
@@ -224,18 +223,6 @@ Key decisions:
 
 ---
 
-## Roadmap
-
-- [x] Phase 1: Project foundation & Docker Compose
-- [ ] Phase 2: Core URL shortening + redirect
-- [ ] Phase 3: PostgreSQL models + Alembic migrations
-- [ ] Phase 4: JWT authentication
-- [ ] Phase 5: Redis caching
-- [ ] Phase 6: Async analytics
-- [ ] Phase 7: Sliding-window rate limiting
-- [ ] Phase 8: Tests + structured logging
-
----
 
 ## Future Improvements
 
@@ -254,4 +241,4 @@ MIT — see [LICENSE](LICENSE) for details.
 
 ---
 
-*Built as a placement-focused backend engineering project demonstrating FastAPI, PostgreSQL, Redis, async Python, and system design principles.*
+*Built with FastAPI, PostgreSQL, Redis, async Python, and Docker — focused on production-grade backend engineering.*
